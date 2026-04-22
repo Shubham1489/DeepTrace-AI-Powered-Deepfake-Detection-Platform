@@ -1,0 +1,6 @@
+# Model weights directory
+# Place the trained model file here:
+#   deeptrace_dualstream_v1.pth
+#
+# Train the model using: notebooks/DeepTrace_Model_Training.ipynb
+# in Google Colab with GPU runtime.

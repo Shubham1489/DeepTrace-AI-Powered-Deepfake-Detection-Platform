@@ -1,0 +1,52 @@
+# ═══════════════════════════════════════════════════════════════════
+# DeepTrace — Docker Compose
+# Single-machine development & demo deployment
+# ═══════════════════════════════════════════════════════════════════
+
+version: "3.9"
+
+services:
+  # ── FastAPI Backend ─────────────────────────────────────────────
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    container_name: deeptrace-backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./ai_model/weights:/app/ai_model/weights
+      - backend_uploads:/app/backend/uploads
+      - backend_static:/app/backend/static
+    environment:
+      - SECRET_KEY=${SECRET_KEY:-deeptrace-docker-secret}
+      - DATABASE_URL=sqlite+aiosqlite:///./backend/deeptrace.db
+      - MODEL_WEIGHTS_PATH=/app/ai_model/weights/deeptrace_dualstream_v1.pth
+      - DEVICE=cpu
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/v1/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # ── Streamlit Frontend ─────────────────────────────────────────
+  streamlit:
+    build:
+      context: .
+      dockerfile: Dockerfile.streamlit
+    container_name: deeptrace-streamlit
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./ai_model/weights:/app/ai_model/weights
+    environment:
+      - MODEL_WEIGHTS_PATH=/app/ai_model/weights/deeptrace_dualstream_v1.pth
+      - DEVICE=cpu
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  backend_uploads:
+  backend_static:

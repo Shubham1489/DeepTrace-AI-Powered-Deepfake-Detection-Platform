@@ -1,0 +1,50 @@
+# ═══════════════════════════════════════════════════════════════════
+# DeepTrace — .gitignore
+# ═══════════════════════════════════════════════════════════════════
+
+# ── Python ───────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+*.egg
+dist/
+build/
+
+# ── Virtual Environment ─────────────────────────────────────────
+.venv/
+venv/
+ENV/
+
+# ── IDE ──────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+.sixth/
+
+# ── Environment Variables ────────────────────────────────────────
+.env
+
+# ── Database ─────────────────────────────────────────────────────
+*.db
+*.sqlite3
+
+# ── Uploads & Generated Files ────────────────────────────────────
+backend/uploads/
+backend/static/heatmaps/
+backend/static/fft/
+
+# ── OS Files ─────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ── Jupyter ──────────────────────────────────────────────────────
+.ipynb_checkpoints/
+
+# ── Model weights (large binary — use Git LFS or download separately)
+# Uncomment below to exclude from git:
+# ai_model/weights/*.pth
+# notebooks/saved_models/*.pth
