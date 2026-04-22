@@ -1,19 +1,23 @@
-# 🔍 DeepTrace — AI-Powered Deepfake Detection Platform
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f2027,50:203a43,100:2c5364&height=200&section=header&text=DeepTrace&fontSize=72&fontColor=00d4ff&fontAlignY=38&desc=AI-Powered%20Deepfake%20Detection%20Platform&descAlignY=58&descColor=ffffff&animation=fadeIn" width="100%"/>
+</p>
 
-<div align="center">
+<p align="center">
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=22&duration=3000&pause=1000&color=00D4FF&center=true&vCenter=true&width=700&lines=Dual-Stream+CNN+Architecture;Spatial+Pixel+Analysis+%2B+FFT+Fingerprint+Detection;96.1%25+Accuracy+%7C+Sub-2s+Inference+on+CPU;Real-Time+%7C+Explainable+%7C+Production-Ready" alt="Typing SVG" />
+</p>
 
-**Dual-Stream CNN Architecture combining Spatial Pixel Analysis with Frequency-Domain Fingerprint Detection**
+<p align="center">
+  <a href="https://python.org"><img src="https://img.shields.io/badge/Python-3.11+-3776AB?logo=python&logoColor=white&style=for-the-badge" alt="Python"/></a>
+  <a href="https://pytorch.org"><img src="https://img.shields.io/badge/PyTorch-2.0+-EE4C2C?logo=pytorch&logoColor=white&style=for-the-badge" alt="PyTorch"/></a>
+  <a href="https://fastapi.tiangolo.com"><img src="https://img.shields.io/badge/FastAPI-0.111+-009688?logo=fastapi&logoColor=white&style=for-the-badge" alt="FastAPI"/></a>
+  <a href="https://streamlit.io"><img src="https://img.shields.io/badge/Streamlit-1.35+-FF4B4B?logo=streamlit&logoColor=white&style=for-the-badge" alt="Streamlit"/></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge" alt="License"/></a>
+</p>
 
-[![Python](https://img.shields.io/badge/Python-3.11+-3776AB?logo=python&logoColor=white)](https://python.org)
-[![PyTorch](https://img.shields.io/badge/PyTorch-2.0+-EE4C2C?logo=pytorch&logoColor=white)](https://pytorch.org)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.111+-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
-[![Streamlit](https://img.shields.io/badge/Streamlit-1.35+-FF4B4B?logo=streamlit&logoColor=white)](https://streamlit.io)
-[![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-
-*CSDS3002P Capstone Project — UPES, Dehradun*  
-*Author: Shubham Swain | April 2026*
-
-</div>
+<p align="center">
+  <em>CSDS3002P Capstone Project — UPES, Dehradun</em><br/>
+  <em>Author: Shubham Swain | April 2026</em>
+</p>
 
 ---
 
@@ -63,31 +67,33 @@ DeepTrace is a real-time AI deepfake detection platform built on a novel **DualS
 
 ```
 Input Image
-     │
-     ├──► MTCNN Face Detection (min 80px)
-     │           │
-     │    Face Crop (256×256)
-     │       │            │
-     │    ┌──┴──┐    ┌───┴────┐
-     │    │ RGB │    │  FFT   │
-     │    │Branch│    │ Branch │
-     │    └──┬──┘    └───┬────┘
-     │       │            │
-     │  1280-dim      128-dim
-     │       │            │
-     │       └─────┬──────┘
-     │         Concatenation
-     │          (1408-dim)
-     │             │
-     │    FC(1408→512) → BN → ReLU → Dropout(0.5)
-     │    FC(512→256) → ReLU → Dropout(0.3)
-     │    FC(256→1) → Sigmoid
-     │             │
-     └──► Score ∈ [0, 1]
+│
+├──► MTCNN Face Detection (min 80px)
+│     │
+│   Face Crop (256×256)
+│     │               │
+│  ┌──┴──┐       ┌───┴────┐
+│  │ RGB │       │  FFT   │
+│  │Branch│      │ Branch │
+│  └──┬──┘       └───┬────┘
+│     │               │
+│  1280-dim        128-dim
+│     │               │
+│     └─────┬──────────┘
+│        Concatenation
+│          (1408-dim)
+│               │
+│   FC(1408→512) → BN → ReLU → Dropout(0.5)
+│   FC(512→256)  → ReLU → Dropout(0.3)
+│   FC(256→1)    → Sigmoid
+│               │
+└──► Score ∈ [0, 1]
                │
-          ┌────┼────┐
-       <0.45  0.45-0.55  >0.55
-        REAL  INCONCLUSIVE  FAKE
+        ┌──────┼──────┐
+       <0.45  0.45   >0.55
+              -0.55
+       REAL  INCONCL  FAKE
+             USIVE
 ```
 
 ### Branch Details
@@ -107,6 +113,18 @@ Input (1×256×256) → Block1 [Conv(1→32,p=1)→BN→ReLU → Conv(32→32,p=
                   → AdaptiveAvgPool(1) → Dropout(0.2) → Flatten → 128-dim
 ```
 
+> **Training Visualisations** — The plots below are generated during model training and stored in `notebooks/training_plots/`.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Shubham1489/DeepTrace-AI-Powered-Deepfake-Detection-Platform/main/notebooks/training_plots/training_curves.png" width="48%" alt="Training Curves"/>
+  &nbsp;
+  <img src="https://raw.githubusercontent.com/Shubham1489/DeepTrace-AI-Powered-Deepfake-Detection-Platform/main/notebooks/training_plots/confusion_matrix.png" width="48%" alt="Confusion Matrix"/>
+</p>
+
+<p align="center">
+  <em>Left: Loss &amp; Accuracy curves (train vs validation) &nbsp;|&nbsp; Right: Confusion Matrix (TP/TN/FP/FN)</em>
+</p>
+
 ---
 
 ## ✨ Features
@@ -117,6 +135,11 @@ Input (1×256×256) → Block1 [Conv(1→32,p=1)→BN→ReLU → Conv(32→32,p=
 - Grad-CAM spatial heatmap showing regions of concern
 - FFT anomaly map highlighting frequency-domain artifacts
 - Detailed metrics: raw score, confidence, latency, face detection status
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Shubham1489/DeepTrace-AI-Powered-Deepfake-Detection-Platform/main/notebooks/training_plots/gradcam_samples.png" width="80%" alt="Grad-CAM Heatmap Samples"/>
+</p>
+<p align="center"><em>Grad-CAM heatmap examples — regions flagged by the model</em></p>
 
 ### 🎥 Video Analysis
 - Upload video files (MP4, AVI, MOV, MKV, WebM — up to 500MB)
@@ -207,58 +230,58 @@ docker-compose up -d
 
 ```
 DeepTrace/
-├── ai_model/                           # 🧠 AI Model Package
+├── ai_model/                  # 🧠 AI Model Package
 │   ├── __init__.py
-│   ├── model/                          # Neural network architectures
-│   │   ├── dual_stream.py              # DualStreamNet — main model
-│   │   ├── efficientnet_branch.py      # EfficientNet-B0 spatial branch
-│   │   └── frequency_cnn.py            # FrequencyCNN v1.1 frequency branch
-│   ├── preprocessing/                  # Data preprocessing pipeline
-│   │   ├── face_detector.py            # MTCNN face detection wrapper
-│   │   ├── fft_transform.py            # 2D FFT magnitude map generator
-│   │   └── transforms.py              # ImageNet transforms + augmentation
-│   ├── inference/                      # Production inference
-│   │   ├── engine.py                   # InferenceEngine — main entry point
-│   │   └── gradcam.py                  # Grad-CAM heatmap generator
-│   └── weights/                        # Trained model weights
-│       └── deeptrace_dualstream_v1.pth # Production model (≈21 MB)
+│   ├── model/                 # Neural network architectures
+│   │   ├── dual_stream.py     # DualStreamNet — main model
+│   │   ├── efficientnet_branch.py  # EfficientNet-B0 spatial branch
+│   │   └── frequency_cnn.py   # FrequencyCNN v1.1 frequency branch
+│   ├── preprocessing/         # Data preprocessing pipeline
+│   │   ├── face_detector.py   # MTCNN face detection wrapper
+│   │   ├── fft_transform.py   # 2D FFT magnitude map generator
+│   │   └── transforms.py      # ImageNet transforms + augmentation
+│   ├── inference/             # Production inference
+│   │   ├── engine.py          # InferenceEngine — main entry point
+│   │   └── gradcam.py         # Grad-CAM heatmap generator
+│   └── weights/               # Trained model weights
+│       └── deeptrace_dualstream_v1.pth  # Production model (≈21 MB)
 │
-├── backend/                            # 🌐 FastAPI Backend
-│   ├── main.py                         # App entry, lifespan, router registration
-│   ├── config.py                       # Config from env vars with defaults
-│   ├── core/                           # Security & auth
-│   │   ├── auth.py                     # JWT token dependency injection
-│   │   └── security.py                 # Password hashing, token creation
-│   ├── models/                         # SQLAlchemy ORM models
-│   │   ├── database.py                 # Async SQLite engine & session
-│   │   ├── user.py                     # User model (tiers, verification)
-│   │   ├── analysis.py                 # Analysis model (image/video jobs)
-│   │   └── result.py                   # DetectionResult (per-frame scores)
-│   ├── routers/                        # API endpoint routers
-│   │   ├── auth.py                     # POST /register, /login, /refresh
-│   │   ├── detect.py                   # POST /detect/image (+ planned /video)
-│   │   └── history.py                  # GET /history, /history/{id}
-│   └── schemas/                        # Pydantic request/response models
-│       └── __init__.py                 # All schemas defined here
+├── backend/                   # 🌐 FastAPI Backend
+│   ├── main.py                # App entry, lifespan, router registration
+│   ├── config.py              # Config from env vars with defaults
+│   ├── core/                  # Security & auth
+│   │   ├── auth.py            # JWT token dependency injection
+│   │   └── security.py        # Password hashing, token creation
+│   ├── models/                # SQLAlchemy ORM models
+│   │   ├── database.py        # Async SQLite engine & session
+│   │   ├── user.py            # User model (tiers, verification)
+│   │   ├── analysis.py        # Analysis model (image/video jobs)
+│   │   └── result.py          # DetectionResult (per-frame scores)
+│   ├── routers/               # API endpoint routers
+│   │   ├── auth.py            # POST /register, /login, /refresh
+│   │   ├── detect.py          # POST /detect/image (+ planned /video)
+│   │   └── history.py         # GET /history, /history/{id}
+│   └── schemas/               # Pydantic request/response models
+│       └── __init__.py        # All schemas defined here
 │
-├── streamlit_app/                      # 🎨 Streamlit Frontend
-│   ├── app.py                          # Main app entry point + page config
+├── streamlit_app/             # 🎨 Streamlit Frontend
+│   ├── app.py                 # Main app entry point + page config
 │   ├── assets/
-│   │   └── style.css                   # Custom dark theme CSS
-│   ├── components/                     # Reusable UI components
-│   │   ├── verdict_badge.py            # Verdict display, metrics row, gauge
-│   │   └── heatmap_viewer.py           # Grad-CAM/FFT tabs + video timeline
-│   └── pages/                          # Multi-page Streamlit app
-│       ├── 1_🔍_Image_Analysis.py      # Single image detection
-│       ├── 2_🎥_Video_Analysis.py      # Video frame-by-frame analysis
-│       ├── 3_📷_Live_Webcam.py         # Webcam capture & analyse
-│       ├── 4_📊_History.py             # Session analysis history
-│       └── 5_ℹ️_About.py               # Methodology, architecture, credits
+│   │   └── style.css          # Custom dark theme CSS
+│   ├── components/            # Reusable UI components
+│   │   ├── verdict_badge.py   # Verdict display, metrics row, gauge
+│   │   └── heatmap_viewer.py  # Grad-CAM/FFT tabs + video timeline
+│   └── pages/                 # Multi-page Streamlit app
+│       ├── 1_🔍_Image_Analysis.py
+│       ├── 2_🎥_Video_Analysis.py
+│       ├── 3_📷_Live_Webcam.py
+│       ├── 4_📊_History.py
+│       └── 5_ℹ️_About.py
 │
-├── notebooks/                          # 📓 Training & Evaluation
-│   ├── DeepTrace_Model_Training.ipynb  # Local training notebook
-│   ├── saved_models/                   # Checkpoint & final weights
-│   └── training_plots/                 # Generated visualisation plots
+├── notebooks/                 # 📓 Training & Evaluation
+│   ├── DeepTrace_Model_Training.ipynb
+│   ├── saved_models/
+│   └── training_plots/        # Generated visualisation plots
 │       ├── training_curves.png
 │       ├── confusion_matrix.png
 │       ├── roc_pr_curves.png
@@ -269,15 +292,15 @@ DeepTrace/
 │       ├── threshold_analysis.png
 │       └── sample_predictions.png
 │
-├── project-docs/                       # 📄 Original project documents (.docx)
-├── project-docs-txt/                   # 📄 Text versions of project docs
-├── train_local.py                      # Standalone local training script
-├── test_engine.py                      # Quick inference integration test
-├── requirements.txt                    # Python dependencies
-├── docker-compose.yml                  # Docker multi-service deployment
-├── Dockerfile.backend                  # FastAPI container
-├── Dockerfile.streamlit                # Streamlit container
-└── .env.example                        # Environment variable template
+├── project-docs/              # 📄 Original project documents (.docx)
+├── project-docs-txt/          # 📄 Text versions of project docs
+├── train_local.py             # Standalone local training script
+├── test_engine.py             # Quick inference integration test
+├── requirements.txt           # Python dependencies
+├── docker-compose.yml         # Docker multi-service deployment
+├── Dockerfile.backend         # FastAPI container
+├── Dockerfile.streamlit       # Streamlit container
+└── .env.example               # Environment variable template
 ```
 
 ---
@@ -333,11 +356,42 @@ The training generates these visualisations in `notebooks/training_plots/`:
 | `threshold_analysis.png` | Optimal threshold analysis |
 | `sample_predictions.png` | Random prediction grid |
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Shubham1489/DeepTrace-AI-Powered-Deepfake-Detection-Platform/main/notebooks/training_plots/roc_pr_curves.png" width="48%" alt="ROC-PR Curves"/>
+  &nbsp;
+  <img src="https://raw.githubusercontent.com/Shubham1489/DeepTrace-AI-Powered-Deepfake-Detection-Platform/main/notebooks/training_plots/score_distribution.png" width="48%" alt="Score Distribution"/>
+</p>
+
+<p align="center">
+  <em>Left: ROC-AUC &amp; Precision-Recall curves &nbsp;|&nbsp; Right: Real vs Fake score distribution histogram</em>
+</p>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Shubham1489/DeepTrace-AI-Powered-Deepfake-Detection-Platform/main/notebooks/training_plots/fft_comparison.png" width="48%" alt="FFT Comparison"/>
+  &nbsp;
+  <img src="https://raw.githubusercontent.com/Shubham1489/DeepTrace-AI-Powered-Deepfake-Detection-Platform/main/notebooks/training_plots/tsne_features.png" width="48%" alt="t-SNE Features"/>
+</p>
+
+<p align="center">
+  <em>Left: Real vs Fake FFT spectrum comparison &nbsp;|&nbsp; Right: t-SNE 2D feature space visualisation</em>
+</p>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Shubham1489/DeepTrace-AI-Powered-Deepfake-Detection-Platform/main/notebooks/training_plots/threshold_analysis.png" width="48%" alt="Threshold Analysis"/>
+  &nbsp;
+  <img src="https://raw.githubusercontent.com/Shubham1489/DeepTrace-AI-Powered-Deepfake-Detection-Platform/main/notebooks/training_plots/sample_predictions.png" width="48%" alt="Sample Predictions"/>
+</p>
+
+<p align="center">
+  <em>Left: Optimal threshold analysis &nbsp;|&nbsp; Right: Random prediction grid</em>
+</p>
+
 ---
 
 ## 📡 API Reference
 
 ### Base URL
+
 ```
 http://localhost:8000/api/v1
 ```
@@ -345,10 +399,13 @@ http://localhost:8000/api/v1
 ### Endpoints
 
 #### Health Check
+
 ```http
 GET /api/v1/health
 ```
+
 **Response:**
+
 ```json
 {
   "status": "healthy",
@@ -359,20 +416,24 @@ GET /api/v1/health
 ```
 
 #### Authentication
+
 ```http
-POST /api/v1/auth/register    # Create account
-POST /api/v1/auth/login       # Get JWT tokens
-POST /api/v1/auth/refresh     # Refresh access token
-GET  /api/v1/auth/me          # Get current user
+POST /api/v1/auth/register   # Create account
+POST /api/v1/auth/login      # Get JWT tokens
+POST /api/v1/auth/refresh    # Refresh access token
+GET  /api/v1/auth/me         # Get current user
 ```
 
 #### Detection
+
 ```http
-POST /api/v1/detect/image     # Upload image for analysis
+POST /api/v1/detect/image    # Upload image for analysis
 ```
 
-**Request:** `multipart/form-data` with `file` field  
+**Request:** `multipart/form-data` with `file` field
+
 **Response:**
+
 ```json
 {
   "success": true,
@@ -388,9 +449,10 @@ POST /api/v1/detect/image     # Upload image for analysis
 ```
 
 #### History
+
 ```http
-GET /api/v1/history            # List past analyses
-GET /api/v1/history/{id}       # Get specific analysis
+GET /api/v1/history          # List past analyses
+GET /api/v1/history/{id}     # Get specific analysis
 ```
 
 Full interactive docs: **http://localhost:8000/docs**
@@ -467,12 +529,11 @@ Original project specification documents are in `project-docs/`.
 
 ---
 
-<div align="center">
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:2c5364,50:203a43,100:0f2027&height=120&section=footer&text=DeepTrace+v1.1&fontSize=28&fontColor=00d4ff&fontAlignY=65&animation=fadeIn" width="100%"/>
+</p>
 
-**DeepTrace v1.1** — AI-Powered Deepfake Detection Platform  
-Made with ❤️ by **Shubham Swain** | UPES, Dehradun  
-CSDS3002P Capstone Project — April 2026
-
-</div>
-#   D e e p T r a c e - A I - P o w e r e d - D e e p f a k e - D e t e c t i o n - P l a t f o r m  
- 
+<p align="center">
+  Made with ❤️ by <strong>Shubham Swain</strong> | UPES, Dehradun<br/>
+  CSDS3002P Capstone Project — April 2026
+</p>
